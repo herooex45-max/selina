@@ -97,6 +97,7 @@
     <div class="neighbor-stat"><b id="houseCount">40</b><span>بيت وجيران</span></div>
     <div class="neighbor-stat"><b id="goodCount">0</b><span>مواقف طيبة</span></div>
   </div>
+  <div class="neighbor-note" id="neighborWallet">👛 ميزانية سيلين: 30 نقطة · الشنطة فاضية</div>
   <div class="neighbor-section-title"><b>🛍️ محلات الحارة</b><small>اختاروا محل تزوروه</small></div>
   <div class="shop-grid" id="neighborhoodShops"></div>
   <div class="neighbor-section-title"><b>🏡 بيوت الجيران</b><small>40 بيت في شارعنا والشوارع الجانبية</small></div>
@@ -185,6 +186,7 @@ const people=[
 let state={events:[],good:[],bag:[],visits:0,coins:30};try{const old=JSON.parse(localStorage.getItem(KEY)||'null');if(old&&typeof old==='object')state={...state,...old}}catch(e){}
 const $=id=>document.getElementById(id),save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
 function event(msg,good=false){const item={msg,at:new Date().toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'})};state.events.unshift(item);state.events=state.events.slice(0,30);if(good){state.good.unshift(item);state.good=state.good.slice(0,30)}save();renderFeeds()}
+function renderWallet(){const w=$('neighborWallet');if(w)w.textContent='👛 ميزانية سيلين: '+state.coins+' نقطة · الشنطة: '+(state.bag.length?state.bag.join('، '):'فاضية')}
 function renderFeeds(){const feed=$('neighborhoodGossip'),book=$('kindnessBook');feed.innerHTML='';(state.events.length?state.events:[{msg:'لسه الحارة هادية... أول ما تحصل حكاية هتعرفوا 😄',at:''}]).slice(0,8).forEach(x=>{const d=document.createElement('div');d.className='neighbor-event';d.textContent=x.msg;const t=document.createElement('time');t.textContent=x.at;d.append(t);feed.append(d)});book.innerHTML='';(state.good.length?state.good:[{msg:'الصفحة الأولى لسه فاضية. مستنيين أول موقف جميل 💚',at:''}]).slice(0,6).forEach(x=>{const d=document.createElement('div');d.className='neighbor-event';d.textContent='🌱 '+x.msg;const t=document.createElement('time');t.textContent=x.at;d.append(t);book.append(d)});$('goodCount').textContent=state.good.length}
 function renderShops(){const root=$('neighborhoodShops');shops.forEach((s,i)=>{const card=document.createElement('article');card.className='neighbor-card';const b=document.createElement('b');b.textContent=s[0]+' '+s[1];const p=document.createElement('p');p.textContent=s[2];const btn=document.createElement('button');btn.textContent=s[3]==='شراء'?'ادخل واشتري':'زور المكان';btn.dataset.shop=String(i);card.append(b,p,btn);root.append(card)})}
 function renderHouses(){const root=$('neighborhoodHouses');houses.forEach(h=>{const card=document.createElement('div');card.className='house-tile';const e=document.createElement('span');e.textContent=h.emoji;const b=document.createElement('b');b.textContent='بيت '+h.n;const s=document.createElement('small');s.textContent=h.name;card.append(e,b,s);root.append(card)})}
@@ -197,7 +199,8 @@ function walk(){const place=shops[Math.floor(Math.random()*shops.length)];const 
 function kindness(){const moments=[['أم زياد كانت شايلة أكياس تقيلة، فسـيلين ساعدتها توصلها البيت.', 'سيلين ساعدت أم زياد في توصيل الأكياس.'],['زياد كان متوتر من امتحان الطب، فسـيلين شجعته وفكرته ياخد راحة.', 'سيلين شجعت زياد قبل امتحانه.'],['طفل صغير وقع منه كراسته، فسـيلين جابتها له واطمنت عليه.', 'سيلين ساعدت طفل من الجيران.'],['سيلين اعتذرت لجارتها بعد سوء تفاهم، واتصالحوا.', 'سيلين اعتذرت لجارتها واتصالحوا.'],['سيلين شاركت طبق حلو مع جارتها اللي كانت تعبانة.', 'سيلين شاركت جارتها طبق حلو.']];const m=moments[Math.floor(Math.random()*moments.length)];openModal('🌱 موقف محتاج قلب طيب',m[0],[{label:'ساعدي من قلبك',run:()=>{event(m[1],true);say('المواقف الصغيرة دي بتفرق أكتر مما نتخيل 💚')}},{label:'خليها بكرة',run:()=>{event('سيلين قررت ترجع للموقف في وقت أنسب، وما نسيتش اللي محتاج مساعدة.');say('هفتكر الموضوع وأرجعله لما أقدر.')}}])}
 $('neighborhoodHub').addEventListener('click',e=>{const shop=e.target.closest('[data-shop]');if(shop){visitShop(Number(shop.dataset.shop));return}const action=e.target.closest('[data-neighbor]');if(!action)return;({knock,kids,walk,kindness}[action.dataset.neighbor]||(()=>{}))()});
 modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
-renderShops();renderHouses();renderFeeds();$('houseCount').textContent=houses.length;
+renderShops();renderHouses();renderFeeds();renderWallet();$('houseCount').textContent=houses.length;
+const todayKey='selina_neighborhood_day_v1',today=new Date().toLocaleDateString('en-CA');try{if(localStorage.getItem(todayKey)!==today){const daily=['النهارده ريحة العيش السخن مالية الشارع، والناس بتسلم على بعض.','الجو لطيف، والأطفال رسموا قلوب وورود على الرصيف.','عم سيد عامل شاي زيادة ومستني حد يقعد يحكيله أخبار اليوم.','أم زياد بتوزع حلو على الجيران بمناسبة نجاح زياد في اختبار صغير.'];const note=daily[Math.floor(Math.random()*daily.length)];event('حكاية النهارده: '+note);localStorage.setItem(todayKey,today)}}catch(e){}
 })();
 </script>
 
