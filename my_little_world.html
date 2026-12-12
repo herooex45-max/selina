@@ -33,6 +33,33 @@
 .study-log{margin-top:10px;max-height:125px;overflow:auto;display:flex;flex-direction:column;gap:6px}
 .study-log-item{font-size:11px;padding:8px 10px;border-radius:10px;background:#f7f8f5;display:flex;justify-content:space-between;gap:8px}
 @media(max-width:340px){.nav button{font-size:10px}.study-stat b{font-size:16px}.study-stat span{font-size:9px}}
+
+/* Neighborhood life: shops, homes, visits and kindness */
+.neighborhood{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:var(--shadow)}
+.neighborhood h2{font-size:16px;margin:0 0 5px}.neighborhood .intro{font-size:11px;color:var(--muted);line-height:1.7;margin:0 0 12px}
+.neighbor-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.neighbor-actions button,.neighbor-btn{background:#f1f5ef;border-radius:13px;padding:10px 8px;font-size:12px;font-weight:650}
+.neighbor-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}
+.neighbor-stat{background:#f5f7f3;border-radius:13px;text-align:center;padding:9px 4px}.neighbor-stat b{display:block;font-size:17px}.neighbor-stat span{font-size:10px;color:var(--muted)}
+.neighbor-section-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:15px 0 8px}.neighbor-section-title b{font-size:13px}.neighbor-section-title small{font-size:10px;color:var(--muted)}
+.shop-grid,.house-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.neighbor-card{background:#fafbf9;border:1px solid var(--line);border-radius:13px;padding:10px;min-width:0}
+.neighbor-card b{display:block;font-size:12px;margin-bottom:3px}.neighbor-card p{font-size:10px;color:var(--muted);margin:0 0 7px;line-height:1.5}
+.neighbor-card button{width:100%;background:#e7f0e8;border-radius:10px;padding:8px 5px;font-size:11px}
+.house-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.house-tile{background:#f7f3ed;border:1px solid #eee8df;border-radius:10px;padding:8px 3px;text-align:center;min-width:0}
+.house-tile span{display:block;font-size:17px}.house-tile b{font-size:10px;display:block}.house-tile small{display:block;font-size:9px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.neighbor-feed{display:flex;flex-direction:column;gap:6px;max-height:180px;overflow:auto}
+.neighbor-event{background:#f6f8f4;border-radius:11px;padding:9px 10px;font-size:11px;line-height:1.6}
+.neighbor-event time{display:block;color:#98a197;font-size:9px;margin-top:2px}
+.neighbor-note{background:#fbf5e9;border:1px solid #f2ead8;border-radius:13px;padding:11px;font-size:11px;line-height:1.7;margin-top:10px}
+.neighbor-modal{position:fixed;inset:0;background:#24332966;display:none;align-items:center;justify-content:center;padding:18px;z-index:50}
+.neighbor-modal.open{display:flex}.neighbor-dialog{width:min(100%,390px);background:#fff;border-radius:22px;padding:17px;box-shadow:0 15px 50px #0002}
+.neighbor-dialog h3{font-size:16px;margin:0 0 7px}.neighbor-dialog p{font-size:12px;color:#657168;line-height:1.7}
+.neighbor-dialog .dialog-actions{display:flex;gap:7px;flex-wrap:wrap}.neighbor-dialog button{flex:1;min-width:90px;background:#e7f0e8;border-radius:12px;padding:10px 7px;font-size:11px}
+@media(min-width:520px){.shop-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.house-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:340px){.house-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.neighbor-actions button{font-size:11px}}
+
 </style></head>
 <body><main class="app">
 <header class="top"><div class="brand"><div class="brand-mark">🏡</div><div>عالم سيلين الصغير<small>حكايات يومية من البيت والشارع</small></div></div><div class="pill" id="dayLabel">🌤️ يوم هادي</div></header>
@@ -55,7 +82,35 @@
 <div class="study-row"><input id="studySubject" maxlength="70" placeholder="بتذاكر إيه دلوقتي؟ مثال: Anatomy"><button class="soft-btn primary" id="saveSubject" type="button">حفظ المادة</button></div>
 <div class="study-state" id="studyState">سيلين لسه مش قاعدة. دوس «اقعدي يا سيلين» عشان تبدأ الجلسة.</div>
 <div class="study-log" id="studyLog"></div>
-</section><footer style="text-align:center;color:#a0aaa2;font-size:10px;padding:18px 0 0">عالم صغير معمول بحب ✿</footer>
+</section>
+<section class="neighborhood" id="neighborhoodHub">
+  <h2>🏘️ حارتنا وحكاياتها</h2>
+  <p class="intro">مش كل يوم شبه التاني؛ الجيران بيزوروا، والأطفال بيخبطوا، وسيلين بتنزل تشتري طلبات البيت. اختاروا تعيشوا يومكم إزاي.</p>
+  <div class="neighbor-actions">
+    <button type="button" data-neighbor="knock">🚪 مين بيخبط على الباب؟</button>
+    <button type="button" data-neighbor="walk">🚶‍♀️ انزلوا لفة في الحارة</button>
+    <button type="button" data-neighbor="kids">🧒 الأطفال عايزين يلعبوا</button>
+    <button type="button" data-neighbor="kindness">💚 موقف محتاج مساعدة</button>
+  </div>
+  <div class="neighbor-stats">
+    <div class="neighbor-stat"><b id="shopCount">13</b><span>محل في الحارة</span></div>
+    <div class="neighbor-stat"><b id="houseCount">40</b><span>بيت وجيران</span></div>
+    <div class="neighbor-stat"><b id="goodCount">0</b><span>مواقف طيبة</span></div>
+  </div>
+  <div class="neighbor-section-title"><b>🛍️ محلات الحارة</b><small>اختاروا محل تزوروه</small></div>
+  <div class="shop-grid" id="neighborhoodShops"></div>
+  <div class="neighbor-section-title"><b>🏡 بيوت الجيران</b><small>40 بيت في شارعنا والشوارع الجانبية</small></div>
+  <div class="house-grid" id="neighborhoodHouses"></div>
+  <div class="neighbor-section-title"><b>🗞️ فضايح الحارة</b><small>أخبار ومواقف خفيفة من غير تجريح</small></div>
+  <div class="neighbor-feed" id="neighborhoodGossip"><div class="neighbor-event">لسه الحارة هادية... أول ما تحصل حكاية هتعرفوا 😄</div></div>
+  <div class="neighbor-note"><b>🌱 دفتر الأثر الطيب</b><br>كل مساعدة أو اعتذار أو تشجيع بيتسجل هنا. ومع الوقت نبتة سيلين تكبر بالمواقف الحلوة.</div>
+  <div class="neighbor-feed" id="kindnessBook"><div class="neighbor-event">الصفحة الأولى لسه فاضية. مستنيين أول موقف جميل 💚</div></div>
+</section>
+<div class="neighbor-modal" id="neighborModal" role="dialog" aria-modal="true" aria-labelledby="neighborModalTitle">
+  <div class="neighbor-dialog"><h3 id="neighborModalTitle">حكاية من الحارة</h3><p id="neighborModalText"></p><div class="dialog-actions" id="neighborModalActions"></div></div>
+</div>
+
+<footer style="text-align:center;color:#a0aaa2;font-size:10px;padding:18px 0 0">عالم صغير معمول بحب ✿</footer>
 </main><div class="toast" id="toast" role="status"></div>
 <script>
 (()=>{'use strict';const $=s=>document.querySelector(s);const scene=$('#scene'),heading=$('#heading'),sub=$('#subheading'),title=$('#sceneTitle'),caption=$('#caption'),hint=$('#sceneHint'),actions=$('#sceneActions'),mood=$('#mood'),place=$('#place'),messages=$('#messages'),toast=$('#toast');let current='home',toastTimer;
@@ -111,4 +166,39 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
 if(active){$('studyState').textContent='رجعنا نكمل الجلسة اللي كانت مفتوحة. التايمر اتحسب من وقت بدايتها.';tick=setInterval(refresh,1000)}
 refresh();
 })();
-</script></body></html>
+</script>
+<script>
+(()=>{'use strict';
+const KEY='selina_neighborhood_v1';
+const shops=[
+ ['🥖','مخبز الحارة','عيش سخن وفطير','شراء'],['🛒','سوبر ماركت أبو علي','طلبات البيت والحاجات اليومية','شراء'],['🌷','محل الورد','ورد وهدايا بسيطة','شراء'],['💊','صيدلية الشفاء','مستلزمات صيدلية','زيارة'],['📚','مكتبة الحروف','كشاكيل وأقلام وروايات','شراء'],['☕','قهوة عم سيد','قهوة وشاي وقعدة جيران','زيارة'],['🥬','خضار وفاكهة','خضار الموسم والفاكهة','شراء'],['🍰','حلواني السكر','كيك وبسبوسة وحلويات','شراء'],['🧵','ترزي الحارة','تصليح وتقصير الملابس','زيارة'],['🐈','محل مستلزمات الحيوانات','أكل وألعاب للحيوانات','شراء'],['🧴','العطارة','أعشاب وتوابل وروائح','شراء'],['🧸','لعب الأطفال','ألعاب وهدايا للصغيرين','شراء'],['🔧','ورشة عم رجب','تصليحات وحاجات البيت','زيارة']
+];
+const residents=['أم زياد','زياد','أمينة','عم سيد','الحاجة نوال','أبو علي','مريم','يوسف','ليلى','عم رجب','سلمى','حسن','نهى','كريم','طنط سعاد','عمر','ملك','أحمد','فاطمة','ياسين','نور','محمود','داليا','إبراهيم','بسمة','علي','رنا','مصطفى الصغير','هنا','طارق','جنى','سيف','دعاء','مازن','ندى','آدم','شروق','خالد','لارا','عم حسين'];
+const houses=Array.from({length:40},(_,i)=>({n:i+1,name:residents[i],type:i%4===0?'بيت عيلة':i%4===1?'شقة':'بيت دورين',emoji:['🏠','🏡','🏘️','🏚️'][i%4]}));
+const people=[
+ {name:'أم زياد',role:'جارة طيبة وأم زياد',line:'يا سيلين يا حبيبتي، عاملة إيه؟ كنت بقول أعدي أسلم عليكي. عملت حاجة حلوة وقلت أجيبلكم منها.',reply:'أهلاً يا أم زياد! البيت نور، تسلم إيدك ❤️'},
+ {name:'زياد',role:'طالب في كلية الطب',line:'أنا زياد ابن أم زياد. لسه راجع من الكلية، عندي محاضرة طويلة وعايز أراجع قبل الامتحان.',reply:'ربنا يوفقك يا زياد، شد حيلك وخد راحة بين المذاكرة والتانية 📚'},
+ {name:'عم سيد',role:'صاحب القهوة',line:'يا أهل الحارة! مين فاضي يشرب شاي ونتكلم شوية؟',reply:'هنعدي عليك يا عم سيد لما نخلص المشوار ☕'},
+ {name:'مريم',role:'جارة بتحب القراءة',line:'سيلين، استعرت منك الرواية اللي فاتت؟ خلصتها وعايزة أرشحلك واحدة جديدة.',reply:'أكيد يا مريم! بحب لما نتبادل الكتب 📖'},
+ {name:'أمينة',role:'جارة اجتماعية',line:'فيه تجمع صغير عندنا العصر، تيجي تقعدي معانا شوية؟',reply:'تسلمي يا أمينة، هشوف يومي وأقولك 🌸'}
+];
+let state={events:[],good:[],bag:[],visits:0,coins:30};try{const old=JSON.parse(localStorage.getItem(KEY)||'null');if(old&&typeof old==='object')state={...state,...old}}catch(e){}
+const $=id=>document.getElementById(id),save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+function event(msg,good=false){const item={msg,at:new Date().toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'})};state.events.unshift(item);state.events=state.events.slice(0,30);if(good){state.good.unshift(item);state.good=state.good.slice(0,30)}save();renderFeeds()}
+function renderFeeds(){const feed=$('neighborhoodGossip'),book=$('kindnessBook');feed.innerHTML='';(state.events.length?state.events:[{msg:'لسه الحارة هادية... أول ما تحصل حكاية هتعرفوا 😄',at:''}]).slice(0,8).forEach(x=>{const d=document.createElement('div');d.className='neighbor-event';d.textContent=x.msg;const t=document.createElement('time');t.textContent=x.at;d.append(t);feed.append(d)});book.innerHTML='';(state.good.length?state.good:[{msg:'الصفحة الأولى لسه فاضية. مستنيين أول موقف جميل 💚',at:''}]).slice(0,6).forEach(x=>{const d=document.createElement('div');d.className='neighbor-event';d.textContent='🌱 '+x.msg;const t=document.createElement('time');t.textContent=x.at;d.append(t);book.append(d)});$('goodCount').textContent=state.good.length}
+function renderShops(){const root=$('neighborhoodShops');shops.forEach((s,i)=>{const card=document.createElement('article');card.className='neighbor-card';const b=document.createElement('b');b.textContent=s[0]+' '+s[1];const p=document.createElement('p');p.textContent=s[2];const btn=document.createElement('button');btn.textContent=s[3]==='شراء'?'ادخل واشتري':'زور المكان';btn.dataset.shop=String(i);card.append(b,p,btn);root.append(card)})}
+function renderHouses(){const root=$('neighborhoodHouses');houses.forEach(h=>{const card=document.createElement('div');card.className='house-tile';const e=document.createElement('span');e.textContent=h.emoji;const b=document.createElement('b');b.textContent='بيت '+h.n;const s=document.createElement('small');s.textContent=h.name;card.append(e,b,s);root.append(card)})}
+const modal=$('neighborModal');function openModal(name,body,opts){$('neighborModalTitle').textContent=name;$('neighborModalText').textContent=body;const root=$('neighborModalActions');root.innerHTML='';opts.forEach(o=>{const b=document.createElement('button');b.textContent=o.label;b.addEventListener('click',()=>{o.run();modal.classList.remove('open')});root.append(b)});modal.classList.add('open')}
+function say(text){const root=document.getElementById('messages');if(root){const d=document.createElement('div');d.className='bubble';d.textContent=text;root.append(d);root.scrollTop=root.scrollHeight}}
+function visitShop(i){const s=shops[i];if(!s)return;const item=['عيش بلدي','وردة بيضا','كشكول جديد','عصير مانجا','قطعة كيك','شوية فاكهة','هدية صغيرة'][i%7];const cost=5+(i%4)*3;openModal(s[0]+' '+s[1],'أهلاً بيكم! عندنا '+s[2]+'. تحبوا '+(s[3]==='شراء'?'تشتروا '+item+' بـ '+cost+' نقطة؟':'تقعدوا شوية وتتفرجوا؟'),[{label:s[3]==='شراء'?'اشتري':'تمام، زيارة',run:()=>{if(s[3]==='شراء'){if(state.coins<cost){say('معانا نقاط مش كفاية للمشتريات دي. نكمل اللفة ونرجع بعدين 😅');return}state.coins-=cost;state.bag.push(item);event('سيلين اشترت '+item+' من '+s[1]+'، وده فرّح صاحب المحل.');say('اشتريت '+item+'! بقى معانا '+state.coins+' نقطة في ميزانية الحارة 🛍️')}else{event('سيلين زارت '+s[1]+' واتكلمت مع أهل المكان.');say('الزيارة كانت لطيفة، لازم نعدي عليهم تاني!')}save()}},{label:'مش دلوقتي',run:()=>say('ولا يهمك، نعدي عليهم وقت تاني.')}])}
+function knock(){const p=people[Math.floor(Math.random()*people.length)];state.visits++;openModal('🔔 '+p.name+' بيخبط على الباب',p.line,[{label:'افتحي الباب ورحبي',run:()=>{event(p.name+' زار سيلين: '+p.line);say(p.reply);if(p.name==='أم زياد')event('أم زياد جابت طبق حلو لسيلين واطمنت عليها.',true);if(p.name==='زياد')event('زياد حكى عن يومه في كلية الطب وشجع سيلين على الاجتهاد.',true)}},{label:'اعتذري بلطف',run:()=>{event('سيلين اعتذرت من '+p.name+' بلطف لأنها مشغولة، واتفقوا يتقابلوا بعدين.');say('معلش يا '+p.name+'، مشغولة شوية دلوقتي. نتكلم بعدين ❤️')}},{label:'اسأليه يرجع بعدين',run:()=>{event(p.name+' ساب رسالة صغيرة وقال هيرجع في وقت أنسب.');say('هقوله يرجع بعدين، من غير زعل.') }}])}
+function kids(){openModal('🧒 خبط خبط! عيال الجيران','ثلاث أطفال واقفين قدام الباب: «يا سيلين، انزلي نلعب شوية! هنلعب استغماية ولا نرسم على الرصيف؟»',[{label:'انزلي العبي معاهم',run:()=>{event('سيلين نزلت لعبت مع أطفال الجيران وضحكوا سوا.',true);say('استنوني أجيب ألواني! النهارده هنرسم أحلى رسمة 🎨')}},{label:'اقترحي لعبة في البيت',run:()=>{event('سيلين اقترحت على الأطفال لعبة هادية في البيت، واتفقوا يحافظوا على المكان.',true);say('تعالوا نلعب لعبة الأسئلة والرسم جوه!')}},{label:'اعتذري عشان مشغولة',run:()=>{event('سيلين اعتذرت للأطفال بلطف ووعدتهم تلعب معاهم يوم تاني.');say('مش هقدر دلوقتي يا حبايبي، بس أوعدكم نلعب بكرة 💚')}}])}
+function walk(){const place=shops[Math.floor(Math.random()*shops.length)];const p=people[Math.floor(Math.random()*people.length)];event('في اللفة قابلت سيلين '+p.name+' قدام '+place[1]+'.');say('قابلنا '+p.name+' قدام '+place[1]+'، وقفنا نسلم ونتكلم شوية 😊');}
+function kindness(){const moments=[['أم زياد كانت شايلة أكياس تقيلة، فسـيلين ساعدتها توصلها البيت.', 'سيلين ساعدت أم زياد في توصيل الأكياس.'],['زياد كان متوتر من امتحان الطب، فسـيلين شجعته وفكرته ياخد راحة.', 'سيلين شجعت زياد قبل امتحانه.'],['طفل صغير وقع منه كراسته، فسـيلين جابتها له واطمنت عليه.', 'سيلين ساعدت طفل من الجيران.'],['سيلين اعتذرت لجارتها بعد سوء تفاهم، واتصالحوا.', 'سيلين اعتذرت لجارتها واتصالحوا.'],['سيلين شاركت طبق حلو مع جارتها اللي كانت تعبانة.', 'سيلين شاركت جارتها طبق حلو.']];const m=moments[Math.floor(Math.random()*moments.length)];openModal('🌱 موقف محتاج قلب طيب',m[0],[{label:'ساعدي من قلبك',run:()=>{event(m[1],true);say('المواقف الصغيرة دي بتفرق أكتر مما نتخيل 💚')}},{label:'خليها بكرة',run:()=>{event('سيلين قررت ترجع للموقف في وقت أنسب، وما نسيتش اللي محتاج مساعدة.');say('هفتكر الموضوع وأرجعله لما أقدر.')}}])}
+$('neighborhoodHub').addEventListener('click',e=>{const shop=e.target.closest('[data-shop]');if(shop){visitShop(Number(shop.dataset.shop));return}const action=e.target.closest('[data-neighbor]');if(!action)return;({knock,kids,walk,kindness}[action.dataset.neighbor]||(()=>{}))()});
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+renderShops();renderHouses();renderFeeds();$('houseCount').textContent=houses.length;
+})();
+</script>
+
+</body></html>
