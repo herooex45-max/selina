@@ -21,10 +21,15 @@ Two pages live here:
 | --- | --- |
 | `world.html` | The whole app in one file: CSS and JS inlined, plus `<div id="root">`. Generated. |
 | `world-data.json` | Every word the page says and every object it draws: `build`, `stories`, `storyOrder`, `spots`, `people`, `shop`, `shops`, `news`, `storyPool`, `creators`, `alleys`, `notebook`, `decor`. Fetched at load with `?v=BUILD`. |
-| `audio/<id>.mp3` | The recorded library, one file per clip id, loaded on demand. 771 files. |
+| `audio/<id>.mp3` | The recorded library, one file per clip id, loaded on demand. 534 files. |
 | `audio/news/` | Radio items. Each `news[]` entry carries its own path. |
 | `audio/creators/` | One clip per written line of a person on the street. |
 | `audio/decor/` | One clip per decor object. |
+
+The repository carries 824 mp3 files in all: 534 in `audio/`, 250 in `audio/news/`,
+32 in `audio/creators/` and 8 in `audio/decor/`. Counted with
+`git ls-files | grep -c '\.mp3$'`. An earlier version of this note said 771, which
+was the library before the news, creator and decor folders were added.
 | `src/` (source tree, not published) | See below. |
 
 Source files and what each one does:
