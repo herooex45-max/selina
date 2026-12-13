@@ -1,5 +1,5 @@
 {
- "build": "35",
+ "build": "36",
  "note": "all the words of the world: stories and beats, the things that can be tapped, the people, the shop prices. the code reads this file at runtime.",
  "stories": {
   "nadia": {
@@ -2574,6 +2574,302 @@
     {
      "text": "أغلي مندي في مصر .. أتحداك تكون عارف المطعم",
      "src": "عنوان فيديو ليه"
+    }
+   ]
+  }
+ ],
+ "alleys": [
+  {
+   "id": "home",
+   "name": "حارة البيت",
+   "tint": "#fff2cf",
+   "people": [
+    {
+     "name": "طنط نادية",
+     "x": 100,
+     "feet": 90,
+     "ids": [
+      "c06l01",
+      "c06l02",
+      "c06l03"
+     ],
+     "skin": "#c68c5c",
+     "cloth": "#8a4a8c",
+     "scarf": "#3a2a44"
+    },
+    {
+     "name": "مؤمن",
+     "x": 12,
+     "feet": 90,
+     "ids": [
+      "g01l01",
+      "g01l02",
+      "g01l03"
+     ],
+     "skin": "#b57a4c",
+     "cloth": "#6a8ac4",
+     "scarf": "#2a1d18"
+    },
+    {
+     "name": "أم حنفي",
+     "x": 34,
+     "feet": 90,
+     "ids": [
+      "c02l01",
+      "c02l02",
+      "c02l03"
+     ],
+     "skin": "#c68c5c",
+     "cloth": "#7a4a8c",
+     "scarf": "#3a2a44"
+    },
+    {
+     "name": "عم لطفي",
+     "x": 130,
+     "feet": 90,
+     "ids": [
+      "c15l01",
+      "c15l02",
+      "c15l03"
+     ],
+     "skin": "#a9714a",
+     "cloth": "#5a4a3a",
+     "scarf": "#241a16"
+    },
+    {
+     "name": "عم سمير",
+     "x": 96,
+     "feet": 74,
+     "ids": [
+      "c07l01",
+      "c07l02",
+      "c07l03"
+     ],
+     "skin": "#b57a4c",
+     "cloth": "#3f7a5a",
+     "scarf": "#241a16"
+    },
+    {
+     "name": "أم زياد",
+     "x": 146,
+     "feet": 92,
+     "ids": [
+      "c16l01",
+      "c16l02",
+      "c16l03"
+     ],
+     "skin": "#c68c5c",
+     "cloth": "#3a4a6a",
+     "scarf": "#e6dccb"
+    },
+    {
+     "name": "زياد",
+     "x": 140,
+     "feet": 88,
+     "ids": [
+      "c17l01",
+      "c17l02",
+      "c17l03"
+     ],
+     "skin": "#b8814f",
+     "cloth": "#4a5a7a",
+     "scarf": "#241a16"
+    }
+   ]
+  },
+  {
+   "id": "saadawiya",
+   "name": "حارة السعدوية",
+   "tint": "#ffe0c0",
+   "people": [
+    {
+     "name": "عم راضي",
+     "x": 6,
+     "feet": 92,
+     "ids": [
+      "c03l01",
+      "c03l02",
+      "c03l03"
+     ],
+     "skin": "#a9714a",
+     "cloth": "#efe6d2",
+     "scarf": "#f4f4f4"
+    },
+    {
+     "name": "منى",
+     "x": 24,
+     "feet": 89,
+     "ids": [
+      "c04l01",
+      "c04l02",
+      "c04l03"
+     ],
+     "skin": "#c68c5c",
+     "cloth": "#4a6a9c",
+     "scarf": "#2a3a5a"
+    },
+    {
+     "name": "حسام",
+     "x": 42,
+     "feet": 91,
+     "ids": [
+      "c05l01",
+      "c05l02",
+      "c05l03"
+     ],
+     "skin": "#b57a4c",
+     "cloth": "#2f5d8a",
+     "scarf": "#241a16"
+    },
+    {
+     "name": "دينا",
+     "x": 60,
+     "feet": 88,
+     "ids": [
+      "c08l01",
+      "c08l02",
+      "c08l03"
+     ],
+     "skin": "#c68c5c",
+     "cloth": "#e0719a",
+     "scarf": "#6b3a2a"
+    },
+    {
+     "name": "يوسف",
+     "x": 100,
+     "feet": 90,
+     "ids": [
+      "c09l01",
+      "c09l02",
+      "c09l03"
+     ],
+     "skin": "#b57a4c",
+     "cloth": "#3f9a6b",
+     "scarf": "#241a16"
+    },
+    {
+     "name": "ليلى",
+     "x": 118,
+     "feet": 92,
+     "ids": [
+      "c10l01",
+      "c10l02",
+      "c10l03"
+     ],
+     "skin": "#c99363",
+     "cloth": "#f2c14e",
+     "scarf": "#241a16"
+    },
+    {
+     "name": "شريف",
+     "x": 136,
+     "feet": 89,
+     "ids": [
+      "c11l01",
+      "c11l02",
+      "c11l03"
+     ],
+     "skin": "#b8814f",
+     "cloth": "#c8453a",
+     "scarf": "#241a16"
+    }
+   ]
+  },
+  {
+   "id": "ghaseel",
+   "name": "حارة حرامية الغسيل",
+   "tint": "#dfeaf5",
+   "people": [
+    {
+     "name": "عم جابر",
+     "x": 6,
+     "feet": 90,
+     "ids": [
+      "c01l01",
+      "c01l02",
+      "c01l03"
+     ],
+     "skin": "#b8814f",
+     "cloth": "#6a6a5a",
+     "scarf": "#241a16"
+    },
+    {
+     "name": "أم هالة",
+     "x": 24,
+     "feet": 92,
+     "ids": [
+      "c12l01",
+      "c12l02",
+      "c12l03"
+     ],
+     "skin": "#c08a5a",
+     "cloth": "#5a4a7a",
+     "scarf": "#e8d8a0"
+    },
+    {
+     "name": "أبو محمود",
+     "x": 42,
+     "feet": 89,
+     "ids": [
+      "c13l01",
+      "c13l02",
+      "c13l03"
+     ],
+     "skin": "#a9714a",
+     "cloth": "#d9a441",
+     "scarf": "#241a16"
+    },
+    {
+     "name": "عم فتحي",
+     "x": 60,
+     "feet": 91,
+     "ids": [
+      "c14l01",
+      "c14l02",
+      "c14l03"
+     ],
+     "skin": "#b57a4c",
+     "cloth": "#a24a3a",
+     "scarf": "#241a16"
+    },
+    {
+     "name": "طنط نادية",
+     "x": 100,
+     "feet": 88,
+     "ids": [
+      "c06l04",
+      "c06l05",
+      "c06l06"
+     ],
+     "skin": "#c68c5c",
+     "cloth": "#8a4a8c",
+     "scarf": "#3a2a44"
+    },
+    {
+     "name": "عم سمير",
+     "x": 118,
+     "feet": 90,
+     "ids": [
+      "c07l04",
+      "c07l05",
+      "c07l06"
+     ],
+     "skin": "#b57a4c",
+     "cloth": "#3f7a5a",
+     "scarf": "#241a16"
+    },
+    {
+     "name": "أم حنفي",
+     "x": 136,
+     "feet": 92,
+     "ids": [
+      "c02l04",
+      "c02l05",
+      "c02l06"
+     ],
+     "skin": "#c68c5c",
+     "cloth": "#7a4a8c",
+     "scarf": "#3a2a44"
     }
    ]
   }
