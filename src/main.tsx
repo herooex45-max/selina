@@ -92,7 +92,7 @@ type RoomProps = {
     carryKind: CarryKind;
     onDrop: () => void;
     giftsHere: { g: Gift; i: number }[];
-    onGift: (i: number) => void;
+    onGift: (i: number, x: number, y: number) => void;
     onPet: (who: 'cat' | 'dog') => void;
     onStone: () => void;
     showSpots: boolean;
@@ -322,7 +322,7 @@ function Room({ sc, scene, mood, spots, people, pets, held, drop, carryKind, onD
             {giftsHere.map(({ g, i }) => (
                 <g key={'gift' + i} transform={'translate(' + SLOTS[g.slot % 4].x + ',' + SLOTS[g.slot % 4].y + ')'}>
                     <rect className="spot" x={-13} y={-14} width={26} height={20} fill={showSpots ? 'rgba(40,90,200,0.25)' : 'transparent'}
-                        aria-label={decorName(g.item)} role="button" tabIndex={-1} pointerEvents={inert ? 'none' : 'auto'} onClick={() => onGift(i)} />
+                        aria-label={decorName(g.item)} role="button" tabIndex={-1} pointerEvents={inert ? 'none' : 'auto'} onClick={(e) => onGift(i, e.clientX, e.clientY)} />
                     {/* the drawing must not swallow the tap: the target stays the whole thing */}
                     <g pointerEvents="none"><DecorArt draw={decor().find((d) => d.id === g.item)?.draw ?? 'plant'} /></g>
                 </g>
@@ -404,6 +404,15 @@ const DROP_KEY = 'bn-drop-v1';
 const CARRY_KEY = 'bn-carry-v1';
 // the things the neighbours brought her, and where she put each one
 const GIFTS_KEY = 'bn-gifts-v1';
+// the things he broke: they never come back, and no neighbour brings them again
+const BROKEN_KEY = 'bn-broken-v1';
+function loadBroken(): string[] {
+    try {
+        const raw = localStorage.getItem(BROKEN_KEY);
+        const v = raw ? JSON.parse(raw) : [];
+        return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [];
+    } catch { return []; }
+}
 type Gift = { item: string; from: string; placed: SceneName | null; slot: number };
 // four places in a room: floor left, wall left, wall right, floor right
 const SLOTS = [{ x: 26, y: 74 }, { x: 44, y: 30 }, { x: 104, y: 30 }, { x: 128, y: 74 }];
@@ -418,6 +427,11 @@ function App() {
     const [focusStart, setFocusStart] = useState<number | null>(null);
     const [nowTick, setNowTick] = useState<number>(() => Date.now());
     const [book, setBook] = useState(false);
+    // the book opens from any room, so bring it into view when it opens
+    const bookRef = useRef<HTMLDivElement | null>(null);
+    useEffect(() => {
+        if (book && bookRef.current) bookRef.current.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }, [book]);
     const [poses, setPoses] = useState<Record<SceneName, { x: number; y: number }>>(() => {
         const empty: Record<SceneName, { x: number; y: number }> = {
             room: { x: 0, y: 0 }, bedroom: { x: 0, y: 0 }, kitchen: { x: 0, y: 0 }, study: { x: 0, y: 0 }, street: { x: 0, y: 0 },
@@ -483,13 +497,28 @@ function App() {
     const [gifts, setGifts] = useState<Gift[]>([]);
     const [decorPanel, setDecorPanel] = useState(false);
     const [giftNotice, setGiftNotice] = useState<string | null>(null);
+    // the choice that opens on a thing he tapped: move it, break it, or leave it
+    const [giftMenu, setGiftMenu] = useState<{ i: number; x: number; y: number } | null>(null);
+    const [broken, setBroken] = useState<string[]>(loadBroken);
+    useEffect(() => {
+        if (!giftMenu) return;
+        const onDoc = (e: MouseEvent) => {
+            const el = e.target as Element | null;
+            if (el && el.closest && el.closest('.gift-menu')) return;
+            setGiftMenu(null);
+        };
+        // the tap that opened the menu must not be the tap that closes it again
+        const t = window.setTimeout(() => document.addEventListener('click', onDoc), 0);
+        return () => { window.clearTimeout(t); document.removeEventListener('click', onDoc); };
+    }, [giftMenu]);
     const [carryName, setCarryName] = useState('الحجر');
     useEffect(() => {
         try {
             const rawGifts = localStorage.getItem(GIFTS_KEY);
             if (rawGifts) {
                 const gs = JSON.parse(rawGifts) as Gift[];
-                if (Array.isArray(gs)) setGifts(gs.filter((g) => g && typeof g.item === 'string'));
+                const gone = loadBroken();
+                if (Array.isArray(gs)) setGifts(gs.filter((g) => g && typeof g.item === 'string' && !gone.includes(g.item)));
             }
         } catch { /* private mode: the house starts empty */ }
     }, []);
@@ -867,9 +896,14 @@ function App() {
         try { localStorage.setItem(GIFTS_KEY, JSON.stringify(next)); } catch { /* private mode */ }
     }
 
+    function saveBroken(next: string[]) {
+        setBroken(next);
+        try { localStorage.setItem(BROKEN_KEY, JSON.stringify(next)); } catch { /* private mode */ }
+    }
+
     // a neighbour brings the next thing the old house had, one at a time
     function giveGift(from: string) {
-        const owned = new Set(gifts.map((g) => g.item));
+        const owned = new Set([...gifts.map((g) => g.item), ...broken]);
         const next = decor().find((d) => !owned.has(d.id));
         if (!next) return;
         saveGifts([...gifts, { item: next.id, from, placed: null, slot: gifts.length % 4 }]);
@@ -886,11 +920,13 @@ function App() {
         say(['q06']);
     }
 
-    // tapping a thing in the room: her own recording about that exact thing
-    function touchGift(i: number) {
+    // tapping a thing in the room opens the choice on the thing itself, and she says
+    // her line about it: move it round the four slots, break it, or leave it alone
+    function touchGift(i: number, x: number, y: number) {
         const g = gifts[i];
         if (!g) return;
-        const d = decor().find((x) => x.id === g.item);
+        setGiftMenu({ i, x, y });
+        const d = decor().find((x2) => x2.id === g.item);
         remember('شافت ' + decorName(g.item));
         if (d && d.clip) {
             playSeq([{ ids: [g.item], who: 'سيلينا', data: 'audio/decor/' + d.clip, text: d.text ?? '' }]);
@@ -898,6 +934,35 @@ function App() {
         }
         // nothing recorded for this one yet: she still answers, with a line she has
         say(['q03', 'q06']);
+    }
+
+    // حرّكها: the same rule أغراض البيت uses, round the four slots of this room
+    function moveGift() {
+        if (!giftMenu) return;
+        const g = gifts[giftMenu.i];
+        if (!g) { setGiftMenu(null); return; }
+        placeGift(giftMenu.i, g.placed, (g.slot + 1) % 4);
+        setGiftMenu(null);
+    }
+
+    // اكسرها: it leaves the room, it leaves his list, and it never comes back
+    function breakGift() {
+        if (!giftMenu) return;
+        const g = gifts[giftMenu.i];
+        setGiftMenu(null);
+        // only a thing that is actually standing in a room can be broken
+        if (!g || g.placed === null) return;
+        const name = decorName(g.item);
+        saveGifts(gifts.filter((_, k) => k !== giftMenu.i));
+        saveBroken([...broken, g.item]);
+        remember('كسرت ' + name);
+        // she takes the floor for this one, even if she was mid-sentence about it
+        busy.current = false;
+        const a = audio.current;
+        if (a) a.pause();
+        const clip = clipFrom(['an07', 'an08', 'an11', 'an05'], lastClip.current);
+        if (clip) speak(clip);
+        else setBubble('سيلينا: كسرتها؟ خلاص، مش هجيبها تاني.');
     }
 
     // the old page had her patience run out: five pokes and she explodes
@@ -1148,16 +1213,19 @@ function App() {
                         </button>
                     </div>
                 )}
-                {scene === 'room' && (
-                    <div className="row">
-                        <button className="btn" onClick={() => setBook((v) => !v)}>
-                            {book ? 'اقفل الدفتر' : 'كتاب الذكريات'}
-                        </button>
+                {/* the memory book is reachable from every scene: it used to exist only inside صالة,
+                    and it stays visible while a scene runs, because a scene's choices are no place
+                    to hide the way back to her notebook */}
+                <div className="row">
+                    <button className="btn" onClick={() => setBook((v) => !v)}>
+                        {book ? 'اقفل الدفتر' : 'كتاب الذكريات'}
+                    </button>
+                    {scene === 'room' && (
                         <button className="btn" onClick={() => setDecorPanel((v) => !v)}>
                             {decorPanel ? 'اقفل الأغراض' : 'أغراض البيت'}
                         </button>
-                    </div>
-                )}
+                    )}
+                </div>
                 {giftNotice && <p className="cap book">{giftNotice}</p>}
                 {scene === 'room' && decorPanel && (
                     <div className="decor-list">
@@ -1180,11 +1248,11 @@ function App() {
                         ))}
                     </div>
                 )}
-                {scene === 'room' && book && recent.length > 0 && (
+                {book && recent.length > 0 && (
                     <p className="cap book">آخر حاجات عملتها في الشارع: {recent.map((r) => r.k).join(' · ')}</p>
                 )}
-                {scene === 'room' && book && (
-                    <div className="book-pages">
+                {book && (
+                    <div className="book-pages" ref={bookRef}>
                         <p className="cap book">كتاب الذكريات. كل سطر جنبه مكتوب من فين جاله.</p>
                         {notebook().map((l, i) => (
                             <p key={'nb' + i} className="cap book nb">
@@ -1199,6 +1267,23 @@ function App() {
                     <p className="cap">{bubble}</p>
                 )}
             </div>
+            {/* the choice on the thing he tapped: it sits where his finger was */}
+            {giftMenu && gifts[giftMenu.i] && (
+                <div
+                    className="gift-menu"
+                    style={{
+                        left: Math.min(Math.max(giftMenu.x, 92), window.innerWidth - 92),
+                        top: Math.min(giftMenu.y + 20, window.innerHeight - 130),
+                    }}
+                >
+                    <p className="gift-menu-name">{decorName(gifts[giftMenu.i].item)}</p>
+                    <div className="gift-menu-btns">
+                        <button className="btn tiny" onClick={moveGift}>حرّكها</button>
+                        <button className="btn tiny" onClick={breakGift}>اكسرها</button>
+                        <button className="btn tiny" onClick={() => setGiftMenu(null)}>سيبها</button>
+                    </div>
+                </div>
+            )}
         </div>
     );
 }

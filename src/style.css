@@ -65,3 +65,8 @@ html,body{margin:0;background:#efe4cf;color:var(--ink);font-family:system-ui,"Se
 
 /* keyboard users can see where they are */
 button:focus-visible,.btn:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+
+/* the choice that opens on a thing he placed: move it, break it, leave it */
+.gift-menu { position: fixed; z-index: 30; transform: translateX(-50%); background: #fff6da; border: 3px solid var(--ink); padding: 6px 8px; box-shadow: 3px 3px 0 rgba(0,0,0,0.2); }
+.gift-menu-name { margin: 0 0 6px; font: 800 12px system-ui,"Segoe UI",Tahoma,Arial,sans-serif; text-align: center; }
+.gift-menu-btns { display: flex; gap: 6px; }

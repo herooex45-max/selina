@@ -36,7 +36,7 @@ export type WorldData = {
 
 // Bumped on every push, and shown in the corner, so a cached copy cannot pass for
 // the current one. Open the page with ?v=BUILD to be sure.
-export const BUILD = '66';
+export const BUILD = '69';
 
 let DATA: WorldData | null = null;
 
