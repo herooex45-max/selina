@@ -1,0 +1,64 @@
+:root{--ink:#3a2a22;--paper:#fdf7ea;--warm:#f4e7cf;--teal:#2f8f7a;--amber:#e0a43a}
+*{box-sizing:border-box}
+html,body{margin:0;background:#efe4cf;color:var(--ink);font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;padding:12px;image-rendering:pixelated}
+.win{background:var(--paper);border:4px solid var(--ink);box-shadow:8px 8px 0 #3a2a2233;max-width:420px;margin:0 auto}
+.bar{display:flex;align-items:center;gap:6px;background:var(--ink);color:#f7efdd;padding:6px 8px;font-size:13px;font-weight:800}
+.dots{display:flex;gap:4px;margin-inline-start:auto}
+.dots i{width:10px;height:10px;background:#e0a43a;display:block;border:2px solid #f7efdd}
+.dots i:nth-child(2){background:#7ea87f}
+.dots i:nth-child(3){background:#c4553f}
+.body{padding:10px}
+.px-scene{display:block;width:100%;height:auto;border:4px solid var(--ink);background:#f4e7cf}
+.row{display:flex;gap:8px;margin-top:10px}
+.btn{flex:1;border:3px solid var(--ink);background:#f4e7cf;padding:9px 6px;font:800 12px system-ui,"Segoe UI",Tahoma,Arial,sans-serif;box-shadow:4px 4px 0 #3a2a2233;cursor:pointer}
+.btn.p{background:var(--teal);color:#fdf7ea}
+.cap{margin:10px 0 0;font-size:12px;line-height:1.6;background:#fff;border:3px solid var(--ink);padding:8px}
+.sit{margin:10px 0 0;font:800 12px system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--warm);border:3px solid var(--ink);padding:7px 8px;line-height:1.5}
+.count{margin:8px 0 0;font:800 11px system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:#2f8f7a;color:#fdf7ea;border:3px solid var(--ink);padding:5px 8px;text-align:center}
+.book{background:#fff6da}
+.nav{gap:4px}
+.btn.tiny{flex:1;padding:8px 2px;font-size:12px;border-width:2px;box-shadow:2px 2px 0 #3a2a2233;min-height:34px}
+
+/* Idle: she breathes and blinks. Two head poses held and jumped between, feet
+   planted, and a blink every few seconds. Stopped for reduced motion. */
+@keyframes bnBob{0%,49.9%{transform:translateY(0)}50%,100%{transform:translateY(1px)}}
+.her-head{animation:bnBob 1.5s steps(1,end) infinite}
+@keyframes bnBlink{0%,94%{opacity:0}95%,97%{opacity:1}100%{opacity:0}}
+.her-blink{animation:bnBlink 4.7s steps(1,end) infinite}
+@media (prefers-reduced-motion: reduce){.her-head,.her-blink{animation:none}}
+
+/* the scene takes the finger: dragging her must not scroll the page */
+.px-scene{touch-action:none}
+.spot{cursor:pointer}
+.her-grip{cursor:grab}
+.her-grip:active,.px-scene.dragging .her-grip{cursor:grabbing}
+
+/* the version in the corner: proof the page he is looking at is the current one */
+.ver { font-size: 9px; opacity: 0.65; margin-inline-start: 6px; letter-spacing: 0.5px; }
+
+/* the scene as it is spoken: whose mouth each line came out of */
+.talk { display: flex; flex-direction: column; gap: 3px; padding: 6px 8px; border: 2px solid #3a2a22; background: #fbf3dd; }
+.talk .line { margin: 0; font-size: 13px; line-height: 1.35; }
+.talk .line b { font-weight: 700; }
+.talk .her b { color: #1f6b57; }
+.talk .them b { color: #8a4a2a; }
+
+/* the one line she opens with, from what really happened last time */
+.remember { margin: 0 0 6px; padding: 7px 14px; border: 2px dashed #8a4a2a; background: #fff6e0; font-size: 12px; line-height: 1.7; text-align: center; }
+
+/* short action labels stay on one line at 360 wide */
+.btn.short { font-size: 12px; padding-inline: 4px; }
+
+/* the memory book: one line per page, and under it where the line came from */
+.book-pages { display: flex; flex-direction: column; gap: 6px; }
+.nb { margin: 0; display: flex; flex-direction: column; gap: 3px; }
+.nb-src { font-size: 10px; opacity: 0.7; }
+
+/* the things the neighbours brought: one row per thing, big buttons, movable again */
+.decor-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.decor-row { display: flex; flex-direction: column; gap: 4px; margin: 0; }
+.decor-row small { font-size: 10px; opacity: 0.75; }
+
+/* his portrait sits beside his line, at the same pixel size as the people of the street */
+.quote-wrap { display: flex; gap: 8px; align-items: flex-start; }
+.portrait { flex: 0 0 auto; image-rendering: pixelated; shape-rendering: crispEdges; }

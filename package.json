@@ -1,0 +1,20 @@
+{
+  "name": "selina-world",
+  "version": "66.0.0",
+  "private": true,
+  "description": "Pixel-art house and street page, built to one static world.html",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:67": "node build.mjs --build 67",
+    "check": "node build.mjs --check"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.0",
+    "typescript": "5.6.3"
+  }
+}
