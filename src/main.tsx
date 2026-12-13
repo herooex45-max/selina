@@ -102,7 +102,7 @@ type RoomProps = {
     clock: string | null;
     pos: { x: number; y: number };
     dragging: boolean;
-    svgRef: React.RefObject<SVGSVGElement | null>;
+    svgRef: React.RefObject<SVGSVGElement>;
     onHerDown: (e: React.PointerEvent) => void;
     onPointerMove: (e: React.PointerEvent) => void;
     onPointerUp: (e: React.PointerEvent) => void;
@@ -453,7 +453,7 @@ function App() {
         return () => { alive = false; };
     }, []);
     const [dragging, setDragging] = useState(false);
-    const svgRef = useRef<SVGSVGElement | null>(null);
+    const svgRef = useRef<SVGSVGElement>(null);
     const dragRef = useRef<{ startX: number; startY: number; baseX: number; baseY: number; moved: boolean } | null>(null);
 
     React.useEffect(() => {
@@ -540,13 +540,19 @@ function App() {
         lastClip.current = clip.id;
         const a = audioEl();
         a.pause();
-        // The project's audio evidence hook: the page records which clip it just
-        // spoke, so a test can prove a real tap produced real sound.
-        document.documentElement.dataset.bnSpeech = clip.id;
+        // The project's audio evidence hook. bnSpeech: the clip she was asked to speak.
+        // bnPlaying: set only once the browser reports sound is really playing. Both
+        // are cleared when the clip ends, fails or is blocked, so neither goes stale.
+        const root = document.documentElement;
+        const clear = () => { delete root.dataset.bnSpeech; delete root.dataset.bnPlaying; };
+        root.dataset.bnSpeech = clip.id;
+        delete root.dataset.bnPlaying;
         (window as unknown as { bnAudio?: HTMLAudioElement }).bnAudio = a;
         a.src = clip.data;
-        a.onended = () => { delete document.documentElement.dataset.bnSpeech; };
-        void a.play().catch(() => { /* a tap that the browser blocks stays silent */ });
+        a.onplaying = () => { root.dataset.bnPlaying = clip.id; };
+        a.onended = clear;
+        a.onerror = clear;
+        void a.play().catch(clear); // a tap that the browser blocks stays silent
         // a neighbour's own recording has no transcript, so the bubble says who it is
         setBubble(who === 'سيلينا' ? 'سيلينا: ' + clip.text : (clip.text ? who + ': ' + clip.text : who));
         setLog((cur) => [...cur, { who, text: clip.text }]);
@@ -568,8 +574,13 @@ function App() {
         let finished = false;
         busy.current = true;
         setSpeaking(true);
-        // a clip that never fires ended or error must not lock the scene forever
-        const guard = window.setTimeout(() => { if (!finished) { finished = true; busy.current = false; setSpeaking(false); } }, 20000);
+        // a clip that never fires ended or error must not lock the scene forever.
+        // The timer restarts for every clip, so a long sequence is never cut short.
+        let guard = 0;
+        const arm = () => {
+            window.clearTimeout(guard);
+            guard = window.setTimeout(() => { if (!finished) { finished = true; busy.current = false; setSpeaking(false); } }, 20000);
+        };
         const finish = () => {
             if (finished) return;
             finished = true;
@@ -590,9 +601,13 @@ function App() {
             a.pause();
             a.src = c.data;
             (window as unknown as { bnAudio?: HTMLAudioElement }).bnAudio = a;
-            document.documentElement.dataset.bnSpeech = c.id;
+            const root = document.documentElement;
+            root.dataset.bnSpeech = c.id;
+            delete root.dataset.bnPlaying;
+            arm();
             let moved = false;
-            const go = () => { if (moved) return; moved = true; delete document.documentElement.dataset.bnSpeech; step(); };
+            const go = () => { if (moved) return; moved = true; delete root.dataset.bnSpeech; delete root.dataset.bnPlaying; step(); };
+            a.onplaying = () => { root.dataset.bnPlaying = c.id; };
             a.onended = go;
             a.onerror = go;
             const mine = !it.who || it.who === 'سيلينا';

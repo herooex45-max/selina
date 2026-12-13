@@ -14,18 +14,44 @@ const KEY = 'bn-mem-v1';
 const MAX_FACTS = 8;
 const MAX_RECENT = 6;
 
+const MAX_KEY = 120;
+const isText = (v: unknown): v is string => typeof v === 'string';
+
+// Newest first; equal times compare equal so the order is stable.
+function newestFirst(facts: Record<string, Fact>) {
+    return Object.keys(facts).sort((a, b) => (facts[a].at < facts[b].at ? 1 : facts[a].at > facts[b].at ? -1 : 0));
+}
+
+// Whatever comes back from storage may be old, edited or damaged. Keep only the parts
+// that have the right shape, so a bad record can never put "undefined" in her mouth.
 export function loadMem(): Mem {
     const empty: Mem = { visits: 0, last: '', prev: '', facts: {}, recent: [] };
     try {
         const raw = localStorage.getItem(KEY);
         if (!raw) return empty;
-        const m = JSON.parse(raw) as Partial<Mem>;
+        const m = JSON.parse(raw) as Partial<Mem> | null;
+        if (!m || typeof m !== 'object') return empty;
+        const facts: Record<string, Fact> = {};
+        if (m.facts && typeof m.facts === 'object') {
+            for (const [k, f] of Object.entries(m.facts)) {
+                if (k && f && typeof f.n === 'number' && isFinite(f.n) && isText(f.at)) {
+                    facts[k.slice(0, MAX_KEY)] = { n: Math.max(1, Math.floor(f.n)), at: f.at };
+                }
+            }
+        }
+        for (const old of newestFirst(facts).slice(MAX_FACTS)) delete facts[old];
+        const recent = Array.isArray(m.recent)
+            ? m.recent
+                  .filter((r) => r && isText(r.k) && r.k !== '' && isText(r.at))
+                  .slice(0, MAX_RECENT)
+                  .map((r) => ({ k: r.k.slice(0, MAX_KEY), at: r.at }))
+            : [];
         return {
-            visits: typeof m.visits === 'number' ? m.visits : 0,
-            last: typeof m.last === 'string' ? m.last : '',
-            prev: typeof m.prev === 'string' ? m.prev : '',
-            facts: m.facts && typeof m.facts === 'object' ? m.facts : {},
-            recent: Array.isArray(m.recent) ? m.recent.slice(0, MAX_RECENT) : [],
+            visits: typeof m.visits === 'number' && isFinite(m.visits) && m.visits > 0 ? Math.floor(m.visits) : 0,
+            last: isText(m.last) ? m.last : '',
+            prev: isText(m.prev) ? m.prev : '',
+            facts,
+            recent,
         };
     } catch { return empty; }
 }
@@ -48,8 +74,7 @@ export function note(m: Mem, k: string): Mem {
     const f = facts[k] ?? { n: 0, at: now };
     facts[k] = { n: f.n + 1, at: now };
     // keep it small: the newest few facts only
-    const keys = Object.keys(facts).sort((a, b) => (facts[a].at < facts[b].at ? 1 : -1));
-    for (const old of keys.slice(MAX_FACTS)) delete facts[old];
+    for (const old of newestFirst(facts).slice(MAX_FACTS)) delete facts[old];
     const recent = [{ k, at: now }, ...m.recent].slice(0, MAX_RECENT);
     return saveAnd({ ...m, facts, recent });
 }

@@ -4,6 +4,7 @@
 //   node build.mjs            # bundle + inline into world.html
 //   node build.mjs --build 67 # also set the version in src/data.ts and world-data.json
 //   node build.mjs --check    # only verify the two version numbers agree
+//   node build.mjs --slim     # same bundle without the embedded clips (see README-SOURCE.md)
 //
 // Two steps, the same two the page has always been built with:
 //   1. esbuild bundles src/main.tsx into one JS file and one CSS file.
@@ -15,6 +16,7 @@
 import { build } from 'esbuild';
 import { readFile, writeFile, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
 
 const TITLE = 'بيت سيلينا';
 const argv = process.argv.slice(2);
@@ -24,6 +26,15 @@ const flag = (name) => {
 };
 const wantBuild = flag('--build');
 const checkOnly = argv.includes('--check');
+const slim = argv.includes('--slim');
+
+// --slim swaps clipdata.ts for an empty module, so the 59 embedded clips stay out of the page.
+const slimPlugin = {
+    name: 'slim-clipdata',
+    setup(b) {
+        b.onResolve({ filter: /^\.\/clipdata$/ }, () => ({ path: resolve('src/clipdata.slim.ts') }));
+    },
+};
 
 async function versionOf(file, pattern) {
     const text = await readFile(file, 'utf8');
@@ -70,6 +81,7 @@ await build({
     loader: { '.css': 'css' },
     outfile: 'app.js',
     logLevel: 'warning',
+    plugins: slim ? [slimPlugin] : [],
 });
 
 const js = await readFile('app.js', 'utf8');
@@ -85,4 +97,4 @@ const out = `${head}<style>${css}</style>\n</head>\n<body>\n<div id="root"></div
 await writeFile('world.html', out, 'utf8');
 await rm('app.js', { force: true });
 await rm('app.css', { force: true });
-console.log('world.html', out.length, 'bytes; js', js.length, 'css', css.length);
+console.log(slim ? 'world.html (slim)' : 'world.html', out.length, 'bytes; js', js.length, 'css', css.length);

@@ -62,3 +62,6 @@ html,body{margin:0;background:#efe4cf;color:var(--ink);font-family:system-ui,"Se
 /* his portrait sits beside his line, at the same pixel size as the people of the street */
 .quote-wrap { display: flex; gap: 8px; align-items: flex-start; }
 .portrait { flex: 0 0 auto; image-rendering: pixelated; shape-rendering: crispEdges; }
+
+/* keyboard users can see where they are */
+button:focus-visible,.btn:focus-visible{outline:3px solid var(--teal);outline-offset:2px}

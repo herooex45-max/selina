@@ -75,8 +75,29 @@ Counted with `git ls-files | grep -c '\.mp3$'`.
 
 ## What a fresh build does not reproduce byte for byte
 
-The published `world.html` and a fresh build from this branch differ by 4 bytes in
-one esbuild interop flag inside a helper call (`__toESM(require_react(), 1)` versus
-`__toESM(require_react())`). That is an esbuild version difference, not a source
-difference; the page behaves identically. Everything else, including the CSS and
-the 1.1 MB bundle, is byte-identical.
+The published `world.html` and a fresh build from this branch (esbuild 0.24.0) differ
+by **17 bytes**, in two places:
+
+- 13 bytes: the fresh build starts its script with `"use strict";`; the published one
+  does not. This puts the whole bundle in strict mode.
+- 4 bytes: the `__toESM(require_react(), 1)` interop flag, twice.
+
+Everything else, including the CSS, is byte-identical. The published file was evidently
+built with a different esbuild. Strict mode can change behaviour in principle, so
+smoke-test a fresh build in a real browser, on a phone, before publishing it. A jsdom
+run of the same build boots with no errors and renders the same DOM as the old build.
+
+## Slim build
+
+`npm run build:slim` produces the same page without the 59 embedded clips: about
+278 KB instead of 1.1 MB. Every clip is then loaded from `audio/<id>.mp3` when first
+needed, exactly like the other 765 already are. Use it for the published page, but
+only after the 42 clips that exist nowhere else (`an01` to `an16`, `pl01` to `pl10`,
+`wm01` to `wm16`) have been added to `audio/` on `main`; until they are there those
+lines fall back to silence. The default build is unchanged and still plays everything on
+a preview host with no side-car files.
+
+## Type check
+
+`npm run typecheck` runs `tsc --noEmit` (strict). The build itself does not type-check,
+because esbuild only strips types.
