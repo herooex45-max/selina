@@ -1,5 +1,5 @@
 {
- "build": "53",
+ "build": "54",
  "note": "all the words of the world: stories and beats, the things that can be tapped, the people, the shop prices. the code reads this file at runtime.",
  "stories": {
   "nadia": {
@@ -4247,6 +4247,48 @@
   {
    "text": "أسيل أصغر واحدة وبتعرف أسرار الكل.",
    "src": "من أغنية العيلة اللي بعتها 6 ديسمبر"
+  }
+ ],
+ "decor": [
+  {
+   "id": "plant",
+   "name": "نبتة",
+   "draw": "plant"
+  },
+  {
+   "id": "frame",
+   "name": "صورة في برواز",
+   "draw": "frame"
+  },
+  {
+   "id": "kilim",
+   "name": "سجادة صغيرة",
+   "draw": "kilim"
+  },
+  {
+   "id": "lantern",
+   "name": "فانوس",
+   "draw": "lantern"
+  },
+  {
+   "id": "drawing",
+   "name": "رسمة عيال",
+   "draw": "drawing"
+  },
+  {
+   "id": "tea-set",
+   "name": "طقم شاي",
+   "draw": "teaset"
+  },
+  {
+   "id": "flowers",
+   "name": "بوكيه ورد",
+   "draw": "flowers"
+  },
+  {
+   "id": "rug",
+   "name": "حصرية",
+   "draw": "rug"
   }
  ]
 }
