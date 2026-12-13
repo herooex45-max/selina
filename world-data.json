@@ -1,5 +1,5 @@
 {
- "build": "63",
+ "build": "64",
  "note": "all the words of the world: stories and beats, the things that can be tapped, the people, the shop prices. the code reads this file at runtime.",
  "stories": {
   "nadia": {
@@ -3938,7 +3938,8 @@
     {
      "text": "الفسيخ من المحرمات، اللي هياكل فسيخ هفسخ أمه.",
      "src": "من فيديو ليه",
-     "clip": "e2.mp3"
+     "clip": "e2.mp3",
+     "crude": true
     },
     {
      "text": "السبت والحد والاتنين والتلات والأربع والخميس والجمعة أجازة.",
@@ -3969,6 +3970,12 @@
      "text": "بيقول لك الأرض مكورة، قله لا، الأرض لا مكورة ولا مثلثة، الأرض عبارة عن فطيرة.",
      "src": "من فيديو ليه",
      "clip": "e8.mp3"
+    },
+    {
+     "text": "قول له انت مالك ومال أمي.",
+     "src": "من فيديو ليه",
+     "clip": "e9.mp3",
+     "crude": true
     }
    ]
   }
