@@ -1,5 +1,5 @@
 {
- "build": "65",
+ "build": "66",
  "note": "all the words of the world: stories and beats, the things that can be tapped, the people, the shop prices. the code reads this file at runtime.",
  "stories": {
   "nadia": {
@@ -3977,7 +3977,8 @@
      "clip": "e9.mp3",
      "crude": true
     }
-   ]
+   ],
+   "reader": "صوت رجالي بيقرا كلامه، مش تسجيل صوته"
   }
  ],
  "alleys": [
