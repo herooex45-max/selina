@@ -1,5 +1,5 @@
 {
- "build": "27",
+ "build": "28",
  "note": "all the words of the world: stories and beats, the things that can be tapped, the people, the shop prices. the code reads this file at runtime.",
  "stories": {
   "nadia": {
@@ -728,6 +728,40 @@
      "q09",
      "q10"
     ]
+   },
+   {
+    "n": "المذياع",
+    "x": 114,
+    "y": 10,
+    "w": 18,
+    "h": 15,
+    "ids": [
+     "v21",
+     "v22",
+     "k04"
+    ],
+    "act": "radio"
+   },
+   {
+    "n": "اللمبة",
+    "x": 131,
+    "y": 44,
+    "w": 14,
+    "h": 10,
+    "ids": [
+     "v20",
+     "v21"
+    ],
+    "act": "lamp"
+   },
+   {
+    "n": "كتاب الذكريات",
+    "x": 86,
+    "y": 71,
+    "w": 17,
+    "h": 10,
+    "ids": [],
+    "act": "book"
    }
   ],
   "bedroom": [
