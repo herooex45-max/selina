@@ -1,5 +1,5 @@
 {
- "build": "15",
+ "build": "16",
  "note": "all the words of the world: stories and beats, the things that can be tapped, the people, the shop prices. the code reads this file at runtime.",
  "stories": {
   "nadia": {
@@ -1270,6 +1270,19 @@
     ],
     "skin": "#a9714a",
     "cloth": "#5a4a3a",
+    "scarf": "#241a16"
+   },
+   {
+    "name": "عم سمير",
+    "x": 96,
+    "feet": 74,
+    "ids": [
+     "c07l01",
+     "c07l02",
+     "c07l03"
+    ],
+    "skin": "#b57a4c",
+    "cloth": "#3f7a5a",
     "scarf": "#241a16"
    }
   ]
