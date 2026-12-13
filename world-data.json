@@ -1,5 +1,5 @@
 {
- "build": "57",
+ "build": "58",
  "note": "all the words of the world: stories and beats, the things that can be tapped, the people, the shop prices. the code reads this file at runtime.",
  "stories": {
   "nadia": {
@@ -3925,6 +3925,11 @@
      "clip": "amr-5.mp3"
     }
    ]
+  },
+  {
+   "id": "diaa",
+   "name": "دكتور ضياء العوضي",
+   "lines": []
   }
  ],
  "alleys": [
@@ -4253,42 +4258,58 @@
   {
    "id": "plant",
    "name": "نبتة",
-   "draw": "plant"
+   "draw": "plant",
+   "clip": "plant.mp3",
+   "text": "دي النبتة اللي طنط نادية جابتهالي. بسقّيها كل يوم وأنا فاكرة."
   },
   {
    "id": "frame",
    "name": "صورة في برواز",
-   "draw": "frame"
+   "draw": "frame",
+   "clip": "frame.mp3",
+   "text": "الصورة دي علّقتها بنفسي. مش هخلّي حد يلمسها."
   },
   {
    "id": "kilim",
    "name": "سجادة صغيرة",
-   "draw": "kilim"
+   "draw": "kilim",
+   "clip": "rug.mp3",
+   "text": "السجادة دي تحت رجليّا. مش عارفة أعيش من غيرها."
   },
   {
    "id": "lantern",
    "name": "فانوس",
-   "draw": "lantern"
+   "draw": "lantern",
+   "clip": "lantern.mp3",
+   "text": "الفانوس ده بينوّر الأوضة، وأنا اللي نضّفته."
   },
   {
    "id": "drawing",
    "name": "رسمة عيال",
-   "draw": "drawing"
+   "draw": "drawing",
+   "clip": "drawing.mp3",
+   "text": "الرسمة دي عيال الحارة عملهالي. مش هتتشال من مكانها."
   },
   {
    "id": "tea-set",
    "name": "طقم شاي",
-   "draw": "teaset"
+   "draw": "teaset",
+   "clip": "tea.mp3",
+   "text": "طقم الشاي ده للضيوف. وأنا مش بستقبل حد بيه غير لما أحبه."
   },
   {
    "id": "flowers",
    "name": "بوكيه ورد",
-   "draw": "flowers"
+   "draw": "flowers",
+   "clip": "flowers.mp3",
+   "text": "الورد ده هيفضل هنا لحد ما يذبل. وبعدها هجيبه تاني."
   },
   {
    "id": "rug",
    "name": "حصرية",
-   "draw": "rug"
+   "draw": "rug",
+   "clip": "mat.mp3",
+   "text": "الحصرية دي من أم حنفي. بتتفرش في الصيف وأنا بموت فيها."
   }
  ]
 }
