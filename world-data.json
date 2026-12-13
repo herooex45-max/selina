@@ -1,5 +1,5 @@
 {
- "build": "34",
+ "build": "35",
  "note": "all the words of the world: stories and beats, the things that can be tapped, the people, the shop prices. the code reads this file at runtime.",
  "stories": {
   "nadia": {
@@ -2477,7 +2477,6 @@
   {
    "id": "moamen",
    "name": "مؤمن الديب",
-   "note": "كلامه المكتوب قبل فبراير ٢٠٢٦",
    "lines": [
     {
      "text": "مؤمن الديب مش ناجح و ماعندوش جمهور الطبيعي اللي بشوفه كل يوم فالشارع",
