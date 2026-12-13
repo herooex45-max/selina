@@ -1,5 +1,5 @@
 {
- "build": "38",
+ "build": "39",
  "note": "all the words of the world: stories and beats, the things that can be tapped, the people, the shop prices. the code reads this file at runtime.",
  "stories": {
   "nadia": {
@@ -3806,7 +3806,7 @@
    "lines": [
     {
      "text": "مؤمن الديب مش ناجح و ماعندوش جمهور الطبيعي اللي بشوفه كل يوم فالشارع",
-     "src": "كابشن ليها"
+     "src": "كابشن ليه"
     },
     {
      "text": "الاعتذار واجب",
