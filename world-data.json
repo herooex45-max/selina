@@ -1,5 +1,5 @@
 {
- "build": "18",
+ "build": "19",
  "note": "all the words of the world: stories and beats, the things that can be tapped, the people, the shop prices. the code reads this file at runtime.",
  "stories": {
   "nadia": {
@@ -1398,5 +1398,37 @@
     "price": 7
    }
   ]
- }
+ },
+ "shops": [
+  {
+   "kind": "grocer",
+   "name": "دكان البقال",
+   "keeper": "أبو محمود",
+   "greet": "c13l01"
+  },
+  {
+   "kind": "baker",
+   "name": "الفرن",
+   "keeper": "عم فتحي",
+   "greet": "c14l01"
+  },
+  {
+   "kind": "veg",
+   "name": "عربية الخضار",
+   "keeper": "عم سمير",
+   "greet": "c07l01"
+  },
+  {
+   "kind": "coffee",
+   "name": "قهوة عم لطفي",
+   "keeper": "عم لطفي",
+   "greet": "c15l01"
+  },
+  {
+   "kind": "attar",
+   "name": "عطارة أم هالة",
+   "keeper": "أم هالة",
+   "greet": "c12l01"
+  }
+ ]
 }
